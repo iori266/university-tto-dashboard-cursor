@@ -1,0 +1,133 @@
+# 高校 TTO / 成果转化中心数据源配置
+# parser: standard_list（默认）| tsinghua
+
+universities:
+  - id: tsinghua
+    name: 清华大学
+    region: 北京
+    base_url: https://ott.tsinghua.edu.cn
+    parser: tsinghua
+    feeds:
+      - path: /mxcyj/cgfb/azsfzhfl/yzhcg.htm
+        category: achievement
+        label: 已转化成果
+      - path: /mxcyj/cgfb/azsfzhfl/nzhcg.htm
+        category: achievement
+        label: 拟转化成果
+      - path: /index.htm
+        category: news
+        label: 首页动态
+
+  - id: qdu
+    name: 青岛大学
+    region: 山东
+    base_url: https://tto.qdu.edu.cn
+    feeds:
+      - path: /cgzh/zhal.htm
+        category: case
+        label: 转化案例
+      - path: /cgzh/cgk.htm
+        category: achievement
+        label: 成果库
+      - path: /zxdt.htm
+        category: news
+        label: 中心动态
+      - path: /tzgg.htm
+        category: notice
+        label: 通知公告
+      - path: /zlgl/sqxx.htm
+        category: patent
+        label: 授权信息
+
+  - id: wzu
+    name: 温州大学
+    region: 浙江
+    base_url: https://tto.wzu.edu.cn
+    feeds:
+      - path: /kycg.htm
+        category: achievement
+        label: 科研成果
+      - path: /zlxx.htm
+        category: patent
+        label: 专利信息
+      - path: /xwdt.htm
+        category: news
+        label: 新闻动态
+
+  - id: whu
+    name: 武汉大学
+    region: 湖北
+    base_url: https://kzzx.whu.edu.cn
+    feeds:
+      - path: /index/kjcg.htm
+        category: achievement
+        label: 科技成果
+      - path: /index/xwdt.htm
+        category: news
+        label: 新闻动态
+      - path: /index/tzgg.htm
+        category: notice
+        label: 通知公告
+
+  - id: xtu
+    name: 湘潭大学
+    region: 湖南
+    base_url: https://jszy.xtu.edu.cn
+    feeds:
+      - path: /cgzh/cgzh.htm
+        category: case
+        label: 成果转化
+      - path: /xwdt/xwdt.htm
+        category: news
+        label: 新闻动态
+      - path: /zlsq/zlsq.htm
+        category: patent
+        label: 专利申请
+
+  - id: zju
+    name: 浙江大学
+    region: 浙江
+    base_url: https://www.zjutransfer.com
+    feeds:
+      - path: /news/list.htm
+        category: news
+        label: 新闻资讯
+      - path: /achievement/list.htm
+        category: achievement
+        label: 成果展示
+
+  - id: fudan
+    name: 复旦大学
+    region: 上海
+    base_url: https://ttc.fudan.edu.cn
+    feeds:
+      - path: /_t26/2022/11/14/1/list.htm
+        category: news
+        label: 新闻动态
+      - path: /_t26/2022/11/14/2/list.htm
+        category: achievement
+        label: 成果推介
+
+  - id: sjtu
+    name: 上海交通大学
+    region: 上海
+    base_url: https://ip.sjtu.edu.cn
+    feeds:
+      - path: /xwdt/list.htm
+        category: news
+        label: 新闻动态
+      - path: /cgzh/list.htm
+        category: case
+        label: 成果转化
+
+  - id: pku
+    name: 北京大学
+    region: 北京
+    base_url: https://ttc.pku.edu.cn
+    feeds:
+      - path: /xwdt/index.htm
+        category: news
+        label: 新闻动态
+      - path: /cgzh/index.htm
+        category: achievement
+        label: 成果转化
