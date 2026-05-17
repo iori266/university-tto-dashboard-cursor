@@ -105,6 +105,10 @@ def main() -> None:
 
     grand = 0
     for uni in universities:
+        if uni.get("enabled") is False:
+            if not args.quiet:
+                print(f"\n[{uni['name']}] 已跳过（enabled: false）")
+            continue
         if not args.quiet:
             print(f"\n[{uni['name']}]")
         grand += scrape_university(uni, verbose=not args.quiet)

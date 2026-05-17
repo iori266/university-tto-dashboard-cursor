@@ -99,7 +99,7 @@ export default function App() {
           <p>请先启动后端并导入数据</p>
           <code>
             cd university-tto-dashboard && source .venv/bin/activate && python -m
-            scraper.main --demo && uvicorn api.main:app --port 8000
+            scraper.main --demo && ./scripts/start-api.sh
           </code>
           <p style={{ marginTop: "1rem" }}>{error}</p>
         </div>

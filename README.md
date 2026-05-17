@@ -24,16 +24,26 @@ python -m scraper.main --all
 # 或仅抓取指定学校
 python -m scraper.main --university tsinghua qdu
 
-# 2. 启动 API
-uvicorn api.main:app --reload --port 8000
+# 2. 启动 API（默认端口 8765，避开 Codex 常用的 8000）
+./scripts/start-api.sh
+# 或自定义端口：TTO_API_PORT=9000 ./scripts/start-api.sh
 
-# 3. 前端 Dashboard（新终端）
+# 3. 前端 Dashboard（新终端，需与 API 使用相同 TTO_API_PORT）
 cd dashboard
 npm install
 npm run dev
 ```
 
-浏览器打开 http://localhost:5173（前端代理 `/api` 到 8000）。
+浏览器打开 http://localhost:5173（前端代理 `/api` 到 `127.0.0.1:8765`）。
+
+若 8765 也被占用，前后端统一改端口即可：
+
+```bash
+export TTO_API_PORT=9000
+./scripts/start-api.sh
+# 另一终端
+cd dashboard && TTO_API_PORT=9000 npm run dev
+```
 
 ## 扩展高校
 

@@ -10,6 +10,36 @@ from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 from dateutil import parser as date_parser
 
+SKIP_TITLES = frozenset(
+    {
+        "首页",
+        "关于我们",
+        "部门职能",
+        "联系我们",
+        "单位介绍",
+        "新闻中心",
+        "更多",
+        "MORE",
+        "下一页",
+        "上一页",
+        "返回",
+    }
+)
+
+SKIP_HREF_FRAGMENTS = (
+    "/gywm/",
+    "/Data/List/bmgk",
+    "/Data/List/lsyg",
+    "fwzn.jsp",
+    "/list.htm",
+    "/main.htm",
+)
+
+EDU_SUFFIXES = (
+    ".edu.cn",
+    "mp.weixin.qq.com",
+)
+
 DATE_PATTERNS = [
     re.compile(r"(\d{4})[年./-](\d{1,2})[月./-](\d{1,2})"),
     re.compile(r"(\d{4})-(\d{2})-(\d{2})"),
@@ -64,13 +94,25 @@ def is_valid_link(href: str, base_url: str) -> bool:
     host_base = urlparse(base_url).netloc
     host_full = urlparse(full).netloc
     # Allow same site and common subdomains (weixin links allowed)
-    if "mp.weixin.qq.com" in host_full:
+    if any(host_full.endswith(s) or s in host_full for s in EDU_SUFFIXES):
         return True
     if host_full and host_base and not (
         host_full == host_base or host_full.endswith("." + host_base)
     ):
         return False
     return True
+
+
+def is_nav_item(title: str, href: str) -> bool:
+    if title in SKIP_TITLES:
+        return True
+    if any(frag in href for frag in SKIP_HREF_FRAGMENTS):
+        # Allow detail pages that happen to contain list.htm in query strings
+        if "/info/" in href or "/Data/View/" in href or "page.htm" in href:
+            return False
+        if href.rstrip("/").endswith("list.htm") or href.rstrip("/").endswith("list.psp"):
+            return True
+    return False
 
 
 def clean_title(title: str) -> str:
@@ -85,6 +127,8 @@ def extract_from_soup(soup: BeautifulSoup, page_url: str, base_url: str) -> list
     seen: set[str] = set()
 
     selectors = [
+        "ul.data-list li",
+        "ul.clearfloat li",
         "ul.news_list li",
         "ul.list li",
         "motion.ul li",
@@ -107,11 +151,10 @@ def extract_from_soup(soup: BeautifulSoup, page_url: str, base_url: str) -> list
 
     # Fallback: all links in main content area
     main = (
-        soup.select_one("motion.div")
-        or soup.select_one("motion.main")
+        soup.select_one("div.main")
         or soup.select_one("div.main")
-        or soup.select_one("motion.content")
         or soup.select_one("div.content")
+        or soup.select_one("div#content")
         or soup.body
     )
     if main and len(items) < 3:
@@ -139,7 +182,7 @@ def _append_anchor(
     if not is_valid_link(href, base_url):
         return
     title = clean_title(a.get_text())
-    if len(title) < 4:
+    if len(title) < 4 or is_nav_item(title, href):
         return
     url = urljoin(page_url, href)
     if url in seen:
